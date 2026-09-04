@@ -76,7 +76,7 @@
     <a class="nav-link px-3" href="/register/">Register</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link px-3" href="#">🛒 Cart</a>
+    <a class="nav-link" href="{% url 'cart' %}">🛒 Cart ({{ request.session.cart|length }})</a>
   </li>
 {% endif %}  
                 <!-- SEARCH -->
@@ -195,12 +195,13 @@
   <img src="https://via.placeholder.com/200x300?text=No+Image" class="card-img-top">
 {% endif %} 
       <div class="card-body">
-        <h5 class="book-title">{{ book.title }}</h5>
-        <p class="author">{{ book.author }}</p>
-        <p class="price">₹{{ book.price }}</p>
-        <div class="mt-2">
-  <a href="/add-to-cart/{{ book.id }}/" class="btn btn-sm w-100" style="background:#f0ad4e; color:white; border-radius:5px;">Add to Cart</a>
-  <a href="/buy-now/{{ book.id }}/" class="btn btn-sm w-100 mt-1" style="background:#e67e22; color:white; border-radius:5px;">Buy Now</a>
+        <div class="card-body">
+  <h6 class="card-title" style="font-weight:600; margin-bottom:2px;">{{ book.title }}</h6>
+  <p class="text-muted" style="font-size:13px; margin-bottom:4px;">by {{ book.author }}</p>
+  <p class="fw-bold" style="margin-bottom:10px;">₹{{ book.price }}</p>
+  
+  <a href="{% url 'buy_now' book.id %}" class="btn btn-primary w-100 mb-2" style="border-radius:20px;">Buy Now</a>
+  <a href="{% url 'add_to_cart' book.id %}" class="btn btn-outline-secondary w-100" style="border-radius:20px; font-size:13px;">🛒 Add to Cart</a>
 </div>
       </div>
     </div>
