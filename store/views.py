@@ -18,36 +18,9 @@ def fiction(request):
     books = Book.objects.filter(category__icontains='fiction')
     return render(request, 'search.html', {'books': books, 'query': 'Fiction'})
 
-def add_to_cart(request, book_id):
-    cart = request.session.get('cart', [])
-    if book_id not in cart:
-        cart.append(book_id)
-    request.session['cart'] = cart
-    return redirect('cart')
-
-def buy_now(request, book_id):
-    cart = request.session.get('cart', [])
-    if book_id not in cart:
-        cart.append(book_id)
-    request.session['cart'] = cart
-    return redirect('cart')
-
-def cart_view(request):
-    cart_ids = request.session.get('cart', [])
-    books = Book.objects.filter(id__in=cart_ids)
-    total = sum([b.price for b in books])
-    return render(request, 'cart.html', {'books': books, 'total': total})
-
-def remove_from_cart(request, book_id):
-    cart = request.session.get('cart', [])
-    if book_id in cart:
-        cart.remove(book_id)
-    request.session['cart'] = cart
-    return redirect('cart')
-
-def clear_cart(request):
-    request.session['cart'] = []
-    return redirect('cart')
+def category_view(request, category_name):
+    books = Book.objects.filter(category__icontains=category_name)
+    return render(request, 'category.html', {'books': books, 'category': category_name})
 
 def register_view(request):
     return render(request, 'register.html')
@@ -58,3 +31,54 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('home')
+
+def buy_now(request, book_id):
+    cart = request.session.get('cart', {})
+    if isinstance(cart, list):
+        cart = {}
+    cart[str(book_id)] = cart.get(str(book_id), 0) + 1
+    request.session['cart'] = cart
+    return redirect('cart')
+
+def add_to_cart(request, book_id):
+    return buy_now(request, book_id)
+
+def cart_view(request):
+    cart_data = request.session.get('cart', {})
+    if isinstance(cart_data, list):
+        new_cart = {}
+        for bid in cart_data:
+            new_cart[str(bid)] = new_cart.get(str(bid), 0) + 1
+        cart_data = new_cart
+    cart_items = []
+    total = 0
+    for book_id, qty in cart_data.items():
+        try:
+            book = Book.objects.get(id=int(book_id))
+            cart_items.append({'book': book, 'quantity': qty, 'subtotal': book.price * qty})
+            total += book.price * qty
+        except:
+            continue
+    request.session['cart'] = cart_data
+    return render(request, 'cart.html', {'cart_items': cart_items, 'total': total})
+
+def remove_from_cart(request, book_id):
+    cart = request.session.get('cart', {})
+    if isinstance(cart, dict):
+        cart.pop(str(book_id), None)
+    request.session['cart'] = cart
+    return redirect('cart')
+
+def clear_cart(request):
+    request.session['cart'] = {}
+    return redirect('cart')
+def checkout(request):
+    cart_data = request.session.get('cart', {})
+    if not cart_data:
+        return redirect('cart')
+    # yahan order save kar sakte ho, abhi bas cart khali kar rahe hain
+    request.session['cart'] = {}
+    return render(request, 'order_success.html')
+
+def order_success(request):
+    return render(request, 'order_success.html')
