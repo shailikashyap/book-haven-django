@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h3>Result for "{{ query }}" - {{ books|length }} found</h3>
+<div class="row">
+{% for book in books %}
+  <div class="col-md-3">
+    <img src="{{ book.image.url }}" width="100%">
+    <p>{{ book.title }} - {{ book.category }}</p>
+  </div>
+{% empty %}
+  <p style="color:red;">No book found. DB me total {{ books|length }}</p>
+{% endfor %}
+</div>
+{% endblock %}

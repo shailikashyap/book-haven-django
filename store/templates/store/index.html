@@ -68,6 +68,9 @@
   <li class="nav-item">
     <a class="nav-link px-3" href="/logout/">Logout</a>
   </li>
+   <li class="nav-item">
+    <a class="nav-link px-3" href="/my-orders/">My Orders</a>
+  </li>
 {% else %}
   <li class="nav-item">
     <a class="nav-link px-3" href="/login/">Login</a>
@@ -75,9 +78,7 @@
   <li class="nav-item">
     <a class="nav-link px-3" href="/register/">Register</a>
   </li>
-  <li class="nav-item">
-    <a class="nav-link px-3" href="/my-orders/">My Orders</a>
-  </li>
+ 
   <li class="nav-item">
     <a class="nav-link" href="{% url 'cart' %}">Cart ({{ request.session.cart|length }})</a>
   </li>

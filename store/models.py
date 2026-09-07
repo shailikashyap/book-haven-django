@@ -1,37 +1,37 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-CATEGORY_CHOICES = [
-    ('Fiction', 'Fiction'),
-    ('Science', 'Science'),
-    ('Education', 'Education'),
-    ('Mystery', 'Mystery'),
-]
-
 class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=200)
     price = models.IntegerField()
-    description = models.TextField(blank=True)
-    category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='Fiction')
-    image = models.ImageField(upload_to='books/', blank=True, null=True)
+    image = models.ImageField(upload_to='books/')
+    category = models.CharField(max_length=100)
 
     def __str__(self):
         return self.title
 
+class Cart(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    quantity = models.IntegerField(default=1)
+
 class Order(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    full_name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=15)
+    address = models.TextField()
+    city = models.CharField(max_length=50)
+    pincode = models.CharField(max_length=10)
+    payment_method = models.CharField(max_length=20)
     total_price = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Order {self.id} by {self.user.username}"
+        return f"{self.user.username} - {self.id}"
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    order = models.ForeignKey(Order, on_delete=models.CASCADE)
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
-    quantity = models.IntegerField(default=1)
+    quantity = models.IntegerField()
     price = models.IntegerField()
-
-    def __str__(self):
-        return f"{self.book.title} x {self.quantity}"

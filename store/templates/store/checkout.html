@@ -1,0 +1,68 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 800px;">
+  <h2 class="mb-4">Checkout</h2>
+  
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card p-4 shadow-sm">
+        <h5>Shipping Details</h5>
+        <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label>Full Name</label>
+            <input type="text" name="full_name" class="form-control" required placeholder="Enter your name">
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label>Phone</label>
+              <input type="text" name="phone" class="form-control" required placeholder="Enter phonenumber">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label>Payment Method</label>
+              <select name="payment_method" class="form-control">
+                <option value="COD">Cash on Delivery</option>
+                <option value="UPI">UPI Payment</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label>Full Address</label>
+            <textarea name="address" class="form-control" rows="2" required placeholder="Enter your address"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label>City</label>
+              <input type="text" name="city" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label>Pincode</label>
+              <input type="text" name="pincode" class="form-control" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-2" style="background:#4a6cf7; border:none; padding:10px;">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <h5>Order Summary</h5>
+        <hr>
+        {% for it in items %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ it.book.title }} x {{ it.quantity }}</span>
+          <span>₹{{ it.book.price }}</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <h5>Total: Rs. {{ total }}</h5>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
