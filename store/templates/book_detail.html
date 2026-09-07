@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ book.title }} - Book Haven</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .detail-box { background: white; border: 1px solid #e9ecef; border-radius: 10px; padding: 25px; }
+    .book-img-big { width: 100%; max-height: 450px; object-fit: contain; border: 1px solid #eee; border-radius: 8px; }
+    .price { font-size: 24px; font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="container mt-4" style="max-width: 950px;">
+  
+  <a href="/" style="text-decoration:none; font-size:14px;">← Back to Home</a>
+
+  <div class="row mt-3 detail-box">
+    <!-- Left Image -->
+    <div class="col-md-5">
+      <img src="{{ book.image.url }}" class="book-img-big">
+    </div>
+
+    <!-- Right Details -->
+    <div class="col-md-7">
+      <h3 style="font-weight:700;">{{ book.title }}</h3>
+      <p class="text-muted">by {{ book.author }} | Category: {{ book.category }}</p>
+      
+      <hr>
+      
+      <div class="price">₹{{ book.price }}</div>
+      <small class="text-success">In Stock • Free Delivery</small>
+
+      <p class="mt-3" style="color:#444; line-height:1.6;">
+        {{ book.description|default:"A must-read book from Book Haven collection. Dive into an amazing story with this bestseller. Perfect for students and book lovers." }}
+      </p>
+
+      <div class="mt-4 d-flex gap-2">
+        <a href="/add-to-cart/{{ book.id }}/" class="btn btn-outline-primary" style="padding:8px 20px; font-weight:600;">Add to Cart</a>
+        <a href="/buy-now/{{ book.id }}/" class="btn btn-success" style="padding:8px 28px; font-weight:600;">Buy Now</a>
+      </div>
+
+      <div class="mt-4" style="font-size:13px; color:#666;">
+        ✔ 100% Original Books<br>
+        ✔ Cash on Delivery Available<br>
+        ✔ Easy 7 Days Return
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

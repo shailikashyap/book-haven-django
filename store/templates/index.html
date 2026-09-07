@@ -76,7 +76,10 @@
     <a class="nav-link px-3" href="/register/">Register</a>
   </li>
   <li class="nav-item">
-      <a class="nav-link" href="{% url 'cart' %}">Cart ({{ request.session.cart|length }})</a>
+    <a class="nav-link px-3" href="/my-orders/">My Orders</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'cart' %}">Cart ({{ request.session.cart|length }})</a>
   </li>
 {% endif %}  
                 <!-- SEARCH -->
@@ -199,9 +202,12 @@
   <h6 class="card-title" style="font-weight:600; margin-bottom:2px;">{{ book.title }}</h6>
   <p class="text-muted" style="font-size:13px; margin-bottom:4px;">by {{ book.author }}</p>
   <p class="fw-bold" style="margin-bottom:10px;">₹{{ book.price }}</p>
-  
-  <a href="{% url 'buy_now' book.id %}" class="btn btn-primary w-100 mb-2" style="border-radius:20px;">Buy Now</a>
-  <a href="{% url 'add_to_cart' book.id %}" class="btn btn-outline-secondary w-100" style="border-radius:20px; font-size:13px;">🛒 Add to Cart</a>
+
+<a href="{% url 'buy_now' book.id %}" class="btn w-100" style="background:#0d6efd; color:white; border-radius:20px; font-weight:600; padding:6px 0; margin-bottom:8px;">Buy Now</a>
+
+<a href="{% url 'add_to_cart' book.id %}" class="d-block text-center text-decoration-none" style="color:#444; font-size:14px;">
+  <span style="font-size:14px;">🛒</span> Add to Cart
+</a>
 </div>
       </div>
     </div>
