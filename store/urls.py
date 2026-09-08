@@ -22,3 +22,4 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('my-orders/', views.my_orders, name='my_orders'),
 ]
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

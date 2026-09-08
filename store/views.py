@@ -23,9 +23,12 @@ def search(request):
     
     return render(request, 'store/search.html', {'books': books, 'query': query})
 def category_view(request, category_name):
-    books = Book.objects.filter(category__iexact=category_name)
-    # __iexact ka matlab - capital/small ignore karo
-    return render(request, 'store/category.html', {'books': books, 'category': category_name})
+    if category_name.lower() == 'all':
+        books = Book.objects.all()
+    else:
+        books = Book.objects.filter(category__iexact=category_name)
+    
+    return render(request, 'store/category.html', {'books': books, 'category_name': category_name})
 def book_detail(request, book_id):
     book = get_object_or_404(Book, id=book_id)
     return render(request, 'store/book_detail.html', {'book': book})
@@ -138,21 +141,15 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('home')
-
 @login_required(login_url='/login/')
 def my_orders(request):
-    orders = Order.objects.filter(user=request.user).order_by('-created_at')
-    return render(request, 'store/my_orders.html', {'orders': orders})
-def my_orders_view(request):
-    if not request.user.is_authenticated:
-        return redirect('login')
     orders = Order.objects.filter(user=request.user).order_by('-created_at')
     # Har order ke items nikalne ke liye
     all_data = []
     for order in orders:
         items = OrderItem.objects.filter(order=order)
         all_data.append({'order': order, 'items': items})
-    
     return render(request, 'store/my_orders.html', {'all_data': all_data})
+
 def order_success(request):
     return render(request, 'store/order_success.html')

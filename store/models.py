@@ -26,9 +26,8 @@ class Order(models.Model):
     payment_method = models.CharField(max_length=20)
     total_price = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"{self.user.username} - {self.id}"
+def __str__(self):
+    return f"{self.full_name} - Order #{self.id}"
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE)

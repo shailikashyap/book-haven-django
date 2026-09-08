@@ -8,14 +8,14 @@
   <hr>
   {% for item in data.items %}
   <div style="display:flex; gap:15px; align-items:center; margin-bottom:10px;">
-    <img src="{{ item.book.image.url }}" width="60" height="80" style="object-fit:cover;">
+    <img src="{{ item.book.image.url }}" style="width:120px; height:180px; object-fit:contain;">
     <div>
       <b>{{ item.book.title }}</b> by {{ item.book.author }}<br>
       Qty: {{ item.quantity }} - Price: ₹{{ item.price }}
     </div>
   </div>
   {% endfor %}
-  <small>{{ data.order.full_name }}, {{ data.order.address }}, {{ data.order.city }} - {{ data.order.pincode }} | {{ data.order.phone }}</small>
+  <small>{{ data.order.user.username }}, {{ data.order.address }}</small>
 </div>
 {% empty %}
 <p>No orders yet</p>
