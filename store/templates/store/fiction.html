@@ -25,8 +25,8 @@ body{font-family:Arial;background:#f5f5f5;margin:0;padding:20px}
     <img src="{{ book.image.url }}" alt="{{ book.title }}">
     <h3>{{ book.title }}</h3>
     <p>{{ book.author }}</p>
-    <p class="price">₹{{ book.price }}</p>
-    <p>Category: {{ book.category }}</p>
+<p class="price">{{ book.price }}</p>
+<p>Category: {{ book.category }}</p>
     <div class="btn-group">
       <a href="/add-to-cart/{{ book.id }}/"><button class="btn btn-cart">Add to Cart</button></a>
       <a href="/buy-now/{{ book.id }}/"><button class="btn btn-buy">Buy Now</button></a>

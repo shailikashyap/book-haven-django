@@ -1,0 +1,398 @@
+[
+{
+  "model": "store.book",
+  "pk": 109,
+  "fields": {
+    "title": "A Flicker in the Dark",
+    "author": "Stacy Willingham",
+    "price": 499,
+    "image": "books/bk1_2_zpK9Tty.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 110,
+  "fields": {
+    "title": "Living the Sweet Life",
+    "author": "Ruth Jones",
+    "price": 399,
+    "image": "books/bk2_DyrhycA.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 111,
+  "fields": {
+    "title": "The Art of Castle in the Sky",
+    "author": "Hayao Miyazaki",
+    "price": 599,
+    "image": "books/bk3_2.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 112,
+  "fields": {
+    "title": "Castle in the Sky 2",
+    "author": "Hayao Miyazaki",
+    "price": 449,
+    "image": "books/bk4_nGWLcrW.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 113,
+  "fields": {
+    "title": "In the Shade of Olive Trees",
+    "author": "Kate Laack",
+    "price": 399,
+    "image": "books/bk5_pD01ojD.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 114,
+  "fields": {
+    "title": "Happy Here",
+    "author": "Sharna Jackson",
+    "price": 299,
+    "image": "books/bk6_po7jS8J.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 115,
+  "fields": {
+    "title": "Make Your Own Happiness",
+    "author": "T.J Klune",
+    "price": 299,
+    "image": "books/bk7_3MJT1ji.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 116,
+  "fields": {
+    "title": "A More Just Future",
+    "author": "Dolly Cough",
+    "price": 1400,
+    "image": "books/b5_a1aZaAj.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 117,
+  "fields": {
+    "title": "Fundamental of Space Science",
+    "author": "S.Rafi Ahamed",
+    "price": 599,
+    "image": "books/sc1_d74aUiB.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 118,
+  "fields": {
+    "title": "Quantum Physics",
+    "author": "Daniel Long",
+    "price": 1457,
+    "image": "books/sc2_uBWuayT.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 119,
+  "fields": {
+    "title": "Computer Science",
+    "author": "Jonathan Rigdon",
+    "price": 289,
+    "image": "books/sc3_A2zEmMt.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 120,
+  "fields": {
+    "title": "Science textbook class 10",
+    "author": "NCERT",
+    "price": 340,
+    "image": "books/sc4_gm9Y4So.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 121,
+  "fields": {
+    "title": "Scientis Laws & Chemical Reaction",
+    "author": "OM Books",
+    "price": 200,
+    "image": "books/sc5_5M3Ii9G.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 122,
+  "fields": {
+    "title": "Organic Chemistry",
+    "author": "Arun Bahl",
+    "price": 574,
+    "image": "books/sc6_xDY3zT0.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 123,
+  "fields": {
+    "title": "Biology textbook class 11",
+    "author": "Sultan Chands",
+    "price": 1200,
+    "image": "books/sc7_KxKAFte.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 124,
+  "fields": {
+    "title": "Inorganic Chemistry",
+    "author": "Pooja Bhagyan",
+    "price": 1215,
+    "image": "books/sc8_6uJlPDL.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 125,
+  "fields": {
+    "title": "Mathematics textbook class 10",
+    "author": "NCERT",
+    "price": 199,
+    "image": "books/ed1_xuVgoh5.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 126,
+  "fields": {
+    "title": "JEE Physics",
+    "author": "Akash",
+    "price": 2600,
+    "image": "books/ed2_AulAmIj.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 127,
+  "fields": {
+    "title": "Economics Applications",
+    "author": "V.N. Nigam",
+    "price": 335,
+    "image": "books/ed3_GsN6hrj.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 128,
+  "fields": {
+    "title": "English textbook class 10",
+    "author": "Ratan Prakashan",
+    "price": 630,
+    "image": "books/ed4_5rRXsy7.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 129,
+  "fields": {
+    "title": "English textbook class 12",
+    "author": "Chitra Prakashan",
+    "price": 351,
+    "image": "books/ed5_V9HoGZ8.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 130,
+  "fields": {
+    "title": "General Knowledge",
+    "author": "Oswal Gurukul",
+    "price": 360,
+    "image": "books/ed6_FrWAVfH.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 131,
+  "fields": {
+    "title": "Business Studies class 12",
+    "author": "C.B Gupta",
+    "price": 439,
+    "image": "books/ed7_uCox3wv.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 132,
+  "fields": {
+    "title": "Science textbook Education",
+    "author": "NCERT",
+    "price": 439,
+    "image": "books/bk1_nH2rC10.jpeg",
+    "category": "Education"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 133,
+  "fields": {
+    "title": "Harry Potter",
+    "author": "J.K Rowling",
+    "price": 439,
+    "image": "books/my1_qIytqPZ.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 134,
+  "fields": {
+    "title": "Behind Closed Doors",
+    "author": "B.A Paris",
+    "price": 400,
+    "image": "books/my2_6lrJQFy.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 135,
+  "fields": {
+    "title": "Case Closed",
+    "author": "Lauren Magaziner",
+    "price": 214,
+    "image": "books/my3_lIXitj6.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 137,
+  "fields": {
+    "title": "The Housemaid",
+    "author": "Freida McFadden",
+    "price": 345,
+    "image": "books/my5_7riX6hI.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 138,
+  "fields": {
+    "title": "The Famous Five",
+    "author": "Enid Blyton",
+    "price": 294,
+    "image": "books/my6_OIpiGMF.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 139,
+  "fields": {
+    "title": "His perfect crime",
+    "author": "Alex Sigmore",
+    "price": 660,
+    "image": "books/my4_bqNnX88.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 140,
+  "fields": {
+    "title": "Hither & Night",
+    "author": "Ellen Potter",
+    "price": 1505,
+    "image": "books/my8_jIJB7S0.jpeg",
+    "category": "Mystery"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 141,
+  "fields": {
+    "title": "A Brief History of time",
+    "author": "Stephen Hawking",
+    "price": 350,
+    "image": "books/bk2_Qon39QT.jpeg",
+    "category": "Science"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 142,
+  "fields": {
+    "title": "english textbook class 10",
+    "author": "Ratan Prakashan Mandir",
+    "price": 630,
+    "image": "books/ed4_XyqTlxv.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 144,
+  "fields": {
+    "title": "A flicker in the dark",
+    "author": "Stacy Willingham",
+    "price": 499,
+    "image": "books/bk1_2.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 145,
+  "fields": {
+    "title": "secrets of the staircase",
+    "author": "Joe Garcia",
+    "price": 269,
+    "image": "books/my7_OmxUVvD.jpeg",
+    "category": "Fiction"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 146,
+  "fields": {
+    "title": "Fourth Wing",
+    "author": "Rebecca Yarros",
+    "price": 599,
+    "image": "books/b2_QJg3J0x.jpeg",
+    "category": "Fiction"
+  }
+}
+]
