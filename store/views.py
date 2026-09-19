@@ -33,7 +33,7 @@ def book_detail(request, book_id):
     book = get_object_or_404(Book, id=book_id)
     return render(request, 'store/book_detail.html', {'book': book})
 
-# Cart functions - (aapke purane)
+
 def cart_view(request):
     cart = request.session.get('cart', {})
     items = []
@@ -89,7 +89,7 @@ def checkout_view(request):
             continue
 
     if request.method == 'POST':
-        # Order banao
+        
         order = Order.objects.create(
             user=request.user,
             full_name=request.POST.get('full_name'),
@@ -100,7 +100,7 @@ def checkout_view(request):
             payment_method=request.POST.get('payment_method'),
             total_price=total
         )
-        # Har book ko OrderItem me save karo - YE SABSE JARURI HAI
+        
         for it in items:
             OrderItem.objects.create(
                 order=order,
@@ -116,7 +116,7 @@ def checkout_view(request):
 
     return render(request, 'store/checkout.html', {'items': items, 'total': total})
 
-# --- YE 3 FUNCTION MISSING THE, INKO ADD KARNA THA ---
+
 
 def register(request):
     if request.method == 'POST':
@@ -144,7 +144,7 @@ def logout_view(request):
 @login_required(login_url='/login/')
 def my_orders(request):
     orders = Order.objects.filter(user=request.user).order_by('-created_at')
-    # Har order ke items nikalne ke liye
+
     all_data = []
     for order in orders:
         items = OrderItem.objects.filter(order=order)
