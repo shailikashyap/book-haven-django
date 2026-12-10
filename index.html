@@ -1,211 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Haven - Online Book Store</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-     <style>
-        .buy-btn {
-            background: blue;
-            border: none;
-            color: green;
-            padding: 8px 20px;
-            border-radius: 15px;
-        }
-
-        .buy-btn:hover {
-            background: #0000cc;
-            color: green;
-        }
-    </style> 
-</head>
-
-<body>
-    <!-- ================= NAVBAR ================= -->
-    <nav class="navbar navbar-expand-lg shadow-sm">
-        <div class="container">
-            <a class="navbar-brand logo" href="#" onclick="return false;" style="cursor: default;"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMenu">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="{% url 'home' %}"></a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="#shop-categories">
-                            Categories
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="#new-arrivals">
-                            New Arrivals
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="login.html">
-                            👤 Login
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3" href="#">
-                            🛒 Cart
-                        </a>
-                    </li>
-                </ul>
-                <!-- SEARCH -->
-                <form class="d-flex ms-lg-3 mt-3 mt-lg-0" action="/search/" method="get">
-                    <input class="form-control" type="search" name="q" placeholder="Search books">
-                    <button class="btn ms-2" style="background-color:#5b3a29; color:white;"  type="submit">
-                        🔍
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <h1 class="display-4">
-                        Discover Your Next Favorite Book
-                    </h1>
-                    <p class="my-4">
-                        Explore amazing stories, inspiring ideas,
-                        and unforgettable characters at Book Haven.
-                    </p>
-                    <a href="category.html" class="btn shop-btn">
-                        Shop Now
-                    </a>
-                </div>
-                <div class="col-md-6">
-
-                    <img src="book3.png" alt="Books">
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ================= CATEGORIES ================= -->
-    <section class="py-5" id="shop-categories">
-        <div class="container">
-            <h2 class="text-center section-title mb-5">
-                Shop by Category
-            </h2>
-            <div class="row g-4">
-                <!-- FICTION -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="category-card">
-                        <div style="font-size:45px;">
-                            📖
-                        </div>
-                        <a href="fiction.html">
-                            Fiction
-                        </a>
-                        <p class="text-muted mt-2">
-                            Explore amazing stories.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- science -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="category-card">
-                        <div style="font-size:45px;">
-                            🔬
-                        </div>
-                        <a href="science.html">
-                            science
-                        </a>
-                        <p class="text-muted mt-2">
-                            Discover Exciting books.
-                        </p>
-
-                    </div>
-                </div>
-                <!-- Education -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="category-card">
-                        <div style="font-size:45px;">
-                            🎓
-                        </div>
-                        <a href="education.html">
-                            Education
-                        </a>
-                        <p class="text-muted mt-2">
-                            Education books.
-                        </p>
-                    </div>
-                </div>
-                <!-- MYSTERY -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="category-card">
-                        <div style="font-size:45px;">
-                            🔍
-                        </div>
-                        <a href="mystery.html">
-                            Mystery
-                        </a>
-                        <p class="text-muted mt-2">
-                            mysterious stories.
-                        </p>
-                    </div>
-                </div>
-    </section>
-    <!-- ================= NEW ARRIVALS ================= -->
-    <section class="py-5" id="new-arrivals">
-        <div class="container">
-            <h2 class="text-center section-title mb-5">
-                ⭐ New Arrivals
-            </h2>
-        
-        <div class="row g-4">
-{% for book in books %}
-  <div class="col-lg-3 col-md-6">
-    <div class="card book-card">
-      <img src="{{ book.image.url }}" class="card-img-top">
-      <div class="card-body">
-        <h5 class="book-title">{{ book.title }}</h5>
-        <p class="author">{{ book.author }}</p>
-        <p class="price">₹{{ book.price }}</p>
-      </div>
-    </div>
-  </div>
-{% endfor %}
-    </section>
-    <!-- ================= OFFER ===========-->
-
-     <section style="display: flex; justify-content: center; padding: 10px 15px;">
-  <div style="background: violet; color: black; text-align: center; padding: 20px; border-radius: 15px; width: 100%; max-width: 1050px;">
-    <h2 style="font-size:22px; margin:0 0 5px 0;">🎁 Special Offer</h2>
-    <p style="margin:0 0 10px 0;">Buy 2 books and get 10% OFF!</p>
-    <a href="#" style="background:white; color:#333; padding:6px 25px; border-radius:5px; text-decoration:none; display:inline-block; margin-top:20px;">Start Shopping</a>
-  </div>
-</section>
-
-    <!-- ================= FOOTER ================= -->
-    <footer>
-        <div class="container text-center">
-            <h4>
-                📚 Book Haven
-            </h4>
-            <p>
-                Your favorite place to discover and buy books.
-            </p>
-            <p class="mb-0">
-                © 2026 Book Haven. All Rights Reserved.
-            </p>
-        </div>
-    </footer>
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
-</body>
-
-        </html>
+<html><head><title>Book Haven</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{margin:0;font-family:Arial}
+.hero{display:flex;justify-content:space-between;align-items:center;background:#a8d8f0;padding:30px}
+.hero h1{font-size:32px;color:#1a3a5a}
+.hero p{margin:12px 0} .btn{background:#1e90ff;color:#fff;padding:10px 20px;border:none;border-radius:8px}
+.catbox{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:15px}
+.c{background:#f9d5e5;padding:20px;border-radius:12px;width:140px;text-align:center}
+.books{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:15px}
+.book{border:1px solid #ddd;border-radius:10px;width:160px;padding:10px;text-align:center}
+.book img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.offer{background:#d8a7e8;margin:20px;padding:25px;text-align:center;border-radius:12px}
+.footer{background:#6b4a5a;color:#fff;padding:25px;text-align:center}
+</style></head><body>
+<div class="hero"><div><h1>Discover Your<br>Next Favorite<br>Book</h1><p>Explore amazing stories, inspiring ideas, and unforgettable characters at Book Haven.</p><button class="btn">Shop Now</button></div><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400" style="width:150px;border-radius:10px"></div>
+<h2 style="text-align:center;margin-top:20px">Shop by Category</h2>
+<div class="catbox"><div class="c">📖<h3>Fiction</h3><p>Explore amazing stories.</p></div><div class="c">🔬<h3>science</h3><p>Discover Exciting books.</p></div><div class="c">🎓<h3>Education</h3><p>Education books.</p></div><div class="c">🔍<h3>Mystery</h3><p>mysterious stories.</p></div></div>
+<h2 style="text-align:center">⭐ New Arrivals</h2>
+<div class="books">
+<div class="book"><img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=300"><h3>A Flicker in the Dark</h3><p>Stacy Willingham</p><b>₹499</b><br><button class="btn" style="margin-top:8px">Buy Now</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300"><h3>Living the Sweet Life</h3><p>Ruth Jones</p><b>₹399</b><br><button class="btn" style="margin-top:8px">Buy Now</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1476275466078-400c4e9c78b4?w=300"><h3>The Art of Castle in the Sky</h3><p>Hayao Miyazaki</p><b>₹599</b><br><button class="btn" style="margin-top:8px">Buy Now</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=300"><h3>Castle in the Sky 2</h3><p>Hayao Miyazaki</p><b>₹449</b><br><button class="btn" style="margin-top:8px">Buy Now</button></div>
+</div>
+<div class="offer"><h2>🎁 Special Offer</h2><p>Buy 2 books and get 10% OFF!</p></div>
+<div class="footer"><h2>📚 Book Haven</h2><p>Your favorite place to discover and buy books.</p></div>
+</body></html>
